@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>五班三倒制度图</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f2f3f0; --surface:#ffffff; --surface2:#e9ebe6; --ink:#1c1f1a; --muted:#5c635a;
+    --line:#d8dbd2; --accent:#b45309;
+    --bai:#d97706; --bai-bg:#fdf0dc; --bai-ink:#7c3f02;
+    --ye:#2b4a73; --ye-bg:#e2eaf4; --ye-ink:#1d3557;
+    --zhong:#0f766e; --zhong-bg:#dcf2ef; --zhong-ink:#0a4f4a;
+    --xue:#6d5ba8; --xue-bg:#eae6f7; --xue-ink:#463a75;
+    --xiu:#6b7268; --xiu-bg:#e8eae5; --xiu-ink:#43483f;
+    --warn:#b91c1c; --warn-bg:#fdecec;
+    --night-zone:rgba(43,74,115,.07);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#141613; --surface:#1e211d; --surface2:#262a24; --ink:#eceee8; --muted:#a3a99e;
+      --line:#363b33; --accent:#f0a832;
+      --bai:#f0a832; --bai-bg:#3a2c10; --bai-ink:#ffd98a;
+      --ye:#7fa8d9; --ye-bg:#1d2c42; --ye-ink:#bcd6f5;
+      --zhong:#3ec9bc; --zhong-bg:#123330; --zhong-ink:#9fe8e0;
+      --xue:#b3a3e8; --xue-bg:#2c2547; --xue-ink:#d5cbf8;
+      --xiu:#9aa294; --xiu-bg:#262a24; --xiu-ink:#c6cbc0;
+      --warn:#f28b8b; --warn-bg:#3d1d1d;
+      --night-zone:rgba(127,168,217,.10);
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans SC",system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.65}
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.75rem}
+  .wrap{max-width:980px;margin:0 auto;padding:20px 16px 56px}
+  .tnum{font-variant-numeric:tabular-nums}
+
+  /* lead */
+  .lead{padding:10px 0 4px}
+  .lead h1{font-family:"Noto Serif SC",serif;font-size:clamp(28px,6vw,44px);line-height:1.25;margin:0 0 10px;font-weight:900}
+  .lead h1 .hl{color:var(--accent)}
+  .lead p{margin:0;color:var(--muted);font-size:16px;max-width:42em}
+  .lead p strong{color:var(--ink)}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:20px 0 6px}
+  .stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 14px 12px}
+  .stat b{display:block;font-size:clamp(20px,4.5vw,28px);line-height:1.15;font-weight:900}
+  .stat span{font-size:13px;color:var(--muted)}
+  .stat.hot b{color:var(--warn)}
+  @media(max-width:560px){.stats{grid-template-columns:1fr 1fr}}
+
+  section{margin-top:38px}
+  h2{font-size:21px;font-weight:900;margin:0 0 6px;display:flex;align-items:baseline;gap:10px}
+  h2 .no{font-size:13px;color:var(--accent);font-weight:900;letter-spacing:.08em}
+  .sub{color:var(--muted);font-size:14.5px;margin:0 0 16px;max-width:44em}
+
+  /* cycle flow */
+  .flow{display:flex;align-items:stretch;gap:0;overflow:hidden}
+  .fnode{flex:1;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 10px 12px;text-align:center;position:relative}
+  .fnode .d{font-size:12.5px;color:var(--muted);font-weight:700}
+  .fnode .s{font-size:clamp(19px,4vw,25px);font-weight:900;line-height:1.3}
+  .fnode .t{font-size:13px;font-weight:700}
+  .fnode .h{font-size:12.5px;color:var(--muted)}
+  .farrow{display:flex;align-items:center;justify-content:center;width:26px;flex:none;color:var(--muted);font-size:17px;font-weight:900}
+  .fnode.c-bai{border-top:5px solid var(--bai)} .fnode.c-bai .s{color:var(--bai-ink)}
+  .fnode.c-ye{border-top:5px solid var(--ye)} .fnode.c-ye .s{color:var(--ye-ink)}
+  .fnode.c-zhong{border-top:5px solid var(--zhong)} .fnode.c-zhong .s{color:var(--zhong-ink)}
+  .fnode.c-xue{border-top:5px solid var(--xue)} .fnode.c-xue .s{color:var(--xue-ink)}
+  .fnode.c-xiu{border-top:5px solid var(--xiu)} .fnode.c-xiu .s{color:var(--xiu-ink)}
+  @media (prefers-color-scheme: dark){
+    .fnode.c-bai .s{color:var(--bai)} .fnode.c-ye .s{color:var(--ye)}
+    .fnode.c-zhong .s{color:var(--zhong)} .fnode.c-xue .s{color:var(--xue)} .fnode.c-xiu .s{color:var(--xiu)}
+  }
+  .loop-note{margin-top:12px;background:var(--surface2);border-radius:10px;padding:10px 14px;font-size:14px}
+  .loop-note b{color:var(--accent)}
+  @media(max-width:640px){
+    .flow{flex-direction:column}
+    .farrow{width:auto;height:24px;transform:rotate(90deg)}
+    .fnode{text-align:left;display:grid;grid-template-columns:52px 64px 1fr auto;align-items:center;gap:8px;padding:12px 14px}
+    .fnode .h{text-align:right}
+  }
+
+  /* gantt */
+  .gantt{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 16px 14px}
+  .grow{display:grid;grid-template-columns:58px 1fr;gap:10px;align-items:center;margin-bottom:12px}
+  .grow .gl{font-size:13.5px;font-weight:700;line-height:1.35}
+  .grow .gl small{display:block;color:var(--muted);font-weight:500;font-size:12px}
+  .track{position:relative;height:34px;background:var(--surface2);border-radius:8px;overflow:hidden}
+  .track .nz{position:absolute;top:0;bottom:0;background:var(--night-zone)}
+  .track .grid{position:absolute;top:0;bottom:0;width:1px;background:var(--line);opacity:.7}
+  .bar{position:absolute;top:5px;bottom:5px;border-radius:6px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:700;white-space:nowrap;padding:0 6px;overflow:hidden}
+  .bar.b-bai{background:var(--bai)} .bar.b-ye{background:var(--ye)} .bar.b-zhong{background:var(--zhong)} .bar.b-xue{background:var(--xue)}
+  .bar.cont{border-radius:0 6px 6px 0;justify-content:flex-start}
+  .track .outlabel{position:absolute;top:50%;transform:translateY(-50%);font-size:12px;font-weight:700;color:var(--muted);white-space:nowrap}
+  .restline{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:12.5px;color:var(--xiu-ink);font-weight:700;letter-spacing:.35em}
+  .axis{display:grid;grid-template-columns:58px 1fr;gap:10px}
+  .axis .ticks{position:relative;height:18px;font-size:11.5px;color:var(--muted)}
+  .axis .ticks span{position:absolute;transform:translateX(-50%)}
+  .axis .ticks span:first-child{transform:none}
+  .axis .ticks span:last-child{transform:translateX(-100%)}
+  .gantt .foot{font-size:13px;color:var(--muted);margin:10px 0 0}
+  @media(max-width:560px){ .bar{font-size:11px} .grow{grid-template-columns:48px 1fr} .axis{grid-template-columns:48px 1fr} }
+
+  /* day cards */
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:680px){.cards{grid-template-columns:1fr}}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;position:relative;overflow:hidden}
+  .card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px}
+  .card.c-bai::before{background:var(--bai)} .card.c-ye::before{background:var(--ye)}
+  .card.c-zhong::before{background:var(--zhong)} .card.c-xue::before{background:var(--xue)} .card.c-xiu::before{background:var(--xiu)}
+  .card .top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+  .card .day{font-size:13px;font-weight:700;color:var(--muted)}
+  .card .dur{font-size:13px;font-weight:900;padding:2px 10px;border-radius:999px}
+  .c-bai .dur{background:var(--bai-bg);color:var(--bai-ink)} .c-ye .dur{background:var(--ye-bg);color:var(--ye-ink)}
+  .c-zhong .dur{background:var(--zhong-bg);color:var(--zhong-ink)} .c-xue .dur{background:var(--xue-bg);color:var(--xue-ink)}
+  .c-xiu .dur{background:var(--xiu-bg);color:var(--xiu-ink)}
+  .card h3{margin:2px 0 0;font-size:24px;font-weight:900}
+  .card .time{font-size:clamp(24px,5vw,30px);font-weight:900;line-height:1.3;margin:4px 0 6px}
+  .card .time small{font-size:14px;color:var(--muted);font-weight:700}
+  .card p{margin:0;font-size:14.5px;color:var(--muted)}
+  .card p b{color:var(--ink)}
+  .card.wide{grid-column:1/-1}
+
+  /* gaps */
+  .gaps{display:grid;gap:10px}
+  .gap{display:grid;grid-template-columns:1fr auto;gap:6px 14px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;align-items:center}
+  .gap .gt{font-weight:700;font-size:15px}
+  .gap .gt small{display:block;font-weight:500;color:var(--muted);font-size:13px}
+  .gap .gv{font-size:22px;font-weight:900;text-align:right}
+  .gap .gbar{grid-column:1/-1;height:8px;background:var(--surface2);border-radius:99px;overflow:hidden}
+  .gap .gbar i{display:block;height:100%;border-radius:99px;background:var(--zhong)}
+  .gap.tight .gv{color:var(--warn)} .gap.tight .gbar i{background:var(--warn)}
+  .gap.mid .gbar i{background:var(--bai)}
+  .tip{background:var(--warn-bg);border-radius:14px;padding:14px 16px;font-size:14.5px}
+  .tip b{color:var(--warn)}
+
+  /* crew matrix */
+  .mtable{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;font-size:14px}
+  .mtable th,.mtable td{padding:10px 8px;text-align:center;border-bottom:1px solid var(--line)}
+  .mtable th{background:var(--surface2);font-size:13px}
+  .mtable td:first-child,.mtable th:first-child{font-weight:900;text-align:left;padding-left:14px}
+  .mtable tr:last-child td{border-bottom:none}
+  .chip{display:inline-block;min-width:44px;padding:3px 8px;border-radius:8px;font-weight:700;font-size:13.5px}
+  .chip.bai{background:var(--bai-bg);color:var(--bai-ink)} .chip.ye{background:var(--ye-bg);color:var(--ye-ink)}
+  .chip.zhong{background:var(--zhong-bg);color:var(--zhong-ink)} .chip.xue{background:var(--xue-bg);color:var(--xue-ink)}
+  .chip.xiu{background:var(--xiu-bg);color:var(--xiu-ink)}
+  @media(max-width:560px){ .mtable{font-size:12.5px} .chip{min-width:36px;padding:3px 5px;font-size:12px} .mtable th,.mtable td{padding:8px 4px} }
+
+  /* calculator */
+  .calc{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px}
+  .calc label{font-size:13.5px;font-weight:700;color:var(--muted);display:block;margin-bottom:8px}
+  .seg{display:flex;flex-wrap:wrap;gap:8px}
+  .seg button{flex:1 1 100px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;padding:10px 8px;font:inherit;font-weight:700;font-size:14.5px;cursor:pointer;line-height:1.4}
+  .seg button small{display:block;font-size:12px;color:var(--muted);font-weight:500}
+  .seg button[aria-pressed="true"]{border-color:var(--accent);background:var(--bai-bg);color:var(--bai-ink)}
+  .seg button[aria-pressed="true"] small{color:inherit;opacity:.75}
+  .today-big{margin-top:16px;border-radius:14px;padding:16px;background:var(--surface2);display:flex;flex-wrap:wrap;gap:6px 22px;align-items:baseline}
+  .today-big .tb-s{font-size:30px;font-weight:900}
+  .today-big .tb-t{font-size:19px;font-weight:900}
+  .today-big .tb-d{width:100%;font-size:14px;color:var(--muted)}
+  .flist{margin-top:14px;display:grid;gap:6px}
+  .frow{display:grid;grid-template-columns:118px 52px 74px 1fr;gap:8px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:14px}
+  .frow .fd{font-weight:700}
+  .frow .fw{color:var(--muted);font-size:13px}
+  .frow .ft{color:var(--muted);font-size:13.5px;text-align:right}
+  .frow.is-today{border-color:var(--accent);border-width:1.5px}
+  @media(max-width:560px){ .frow{grid-template-columns:96px 44px 62px 1fr;padding:8px 10px;font-size:13px} .frow .ft{font-size:12px} }
+  .anchor{margin-top:20px;border-top:1px dashed var(--line);padding-top:16px}
+  .anchor .row{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+  .anchor .fld{flex:1 1 160px}
+  .anchor input[type="date"]{width:100%;font:inherit;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);min-height:2.75rem}
+  .anchor .res{margin-top:12px;font-size:15px;background:var(--surface2);border-radius:10px;padding:12px 14px}
+  .anchor .res b{font-size:17px}
+
+  .memo{background:var(--ink);color:var(--bg);border-radius:16px;padding:20px;text-align:center}
+  .memo .m1{font-size:13px;letter-spacing:.3em;opacity:.7;font-weight:700}
+  .memo .m2{font-family:"Noto Serif SC",serif;font-size:clamp(24px,5.5vw,34px);font-weight:900;margin:6px 0 4px}
+  .memo .m3{font-size:14px;opacity:.8;margin:0}
+  footer{margin-top:36px;font-size:13px;color:var(--muted);text-align:center}
+  @media print{ .calc .seg,.anchor .row{display:none} body{background:#fff} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="lead">
+    <h1>五天一轮：<span class="hl">白 → 夜 → 中 → 学习 → 休</span></h1>
+    <p>这套班不是常见的「白、中、夜」顺序，而是 <strong>白班、夜班、中班、学习班、休息</strong> 依次轮转，<strong>5 天一个循环</strong>，第 6 天重新回到白班。五个班组各错开一天，同一天里五个位置都有人顶着，机组 24 小时不断人。</p>
+    <div class="stats">
+      <div class="stat"><b class="tnum">5 天</b><span>一个完整循环</span></div>
+      <div class="stat"><b class="tnum">上 4 休 1</b><span>4 天有班 · 1 天整休</span></div>
+      <div class="stat"><b class="tnum">27.5 小时</b><span>每轮总工时（9.5+7.5+8.5+2）</span></div>
+      <div class="stat hot"><b class="tnum">7.5 小时</b><span>最紧间隔：白班下班 → 夜班上班</span></div>
+    </div>
+  </div>
+
+  <section>
+    <h2><span class="no">01</span>一轮五天，长这样</h2>
+    <p class="sub">按先后顺序排——注意夜班排在第二天、中班排在第三天，顺序别记反。</p>
+    <div class="flow">
+      <div class="fnode c-bai"><div class="d">第 1 天</div><div class="s">白班</div><div class="t tnum">7:30–17:00</div><div class="h tnum">9.5 小时</div></div>
+      <div class="farrow">→</div>
+      <div class="fnode c-ye"><div class="d">第 2 天</div><div class="s">夜班</div><div class="t tnum">0:30–8:00</div><div class="h tnum">7.5 小时</div></div>
+      <div class="farrow">→</div>
+      <div class="fnode c-zhong"><div class="d">第 3 天</div><div class="s">中班</div><div class="t tnum">16:30–次日 1:00</div><div class="h tnum">8.5 小时</div></div>
+      <div class="farrow">→</div>
+      <div class="fnode c-xue"><div class="d">第 4 天</div><div class="s">学习班</div><div class="t tnum">9:30–11:30</div><div class="h tnum">2 小时</div></div>
+      <div class="farrow">→</div>
+      <div class="fnode c-xiu"><div class="d">第 5 天</div><div class="s">休息</div><div class="t">全天</div><div class="h">整休一天</div></div>
+    </div>
+    <div class="loop-note">第 5 天休完，<b>第 6 天 = 下一轮的第 1 天</b>，早上 7:30 再上白班，如此循环。一个月大约轮 <b class="tnum">6</b> 圈。</div>
+  </section>
+
+  <section>
+    <h2><span class="no">02</span>把五天摊到 24 小时轴上</h2>
+    <p class="sub">每一行是一天，条块是上班时间。浅色底纹是夜间（0–6 点、22–24 点）。中班跨过零点：前半截在第 3 天，后半截落到第 4 天凌晨 1 点。</p>
+    <div class="gantt">
+      <div class="grow">
+        <div class="gl">第 1 天<small>白班</small></div>
+        <div class="track">
+          <div class="nz" style="left:0;width:25%"></div><div class="nz" style="left:91.67%;width:8.33%"></div>
+          <div class="grid" style="left:25%"></div><div class="grid" style="left:50%"></div><div class="grid" style="left:75%"></div>
+          <div class="bar b-bai tnum" style="left:31.25%;width:39.58%">7:30 – 17:00</div>
+        </div>
+      </div>
+      <div class="grow">
+        <div class="gl">第 2 天<small>夜班</small></div>
+        <div class="track">
+          <div class="nz" style="left:0;width:25%"></div><div class="nz" style="left:91.67%;width:8.33%"></div>
+          <div class="grid" style="left:25%"></div><div class="grid" style="left:50%"></div><div class="grid" style="left:75%"></div>
+          <div class="bar b-ye tnum" style="left:2.08%;width:31.25%">0:30 – 8:00</div>
+        </div>
+      </div>
+      <div class="grow">
+        <div class="gl">第 3 天<small>中班</small></div>
+        <div class="track">
+          <div class="nz" style="left:0;width:25%"></div><div class="nz" style="left:91.67%;width:8.33%"></div>
+          <div class="grid" style="left:25%"></div><div class="grid" style="left:50%"></div><div class="grid" style="left:75%"></div>
+          <div class="bar b-zhong tnum" style="left:68.75%;width:31.25%">16:30 – 24:00</div>
+        </div>
+      </div>
+      <div class="grow">
+        <div class="gl">第 4 天<small>中班尾 + 学习</small></div>
+        <div class="track">
+          <div class="nz" style="left:0;width:25%"></div><div class="nz" style="left:91.67%;width:8.33%"></div>
+          <div class="grid" style="left:25%"></div><div class="grid" style="left:50%"></div><div class="grid" style="left:75%"></div>
+          <div class="bar b-zhong cont tnum" style="left:0;width:4.17%"></div>
+          <div class="bar b-xue" style="left:39.58%;width:8.33%"></div>
+          <span class="outlabel tnum" style="left:49.5%">学习班 9:30 – 11:30</span>
+        </div>
+      </div>
+      <div class="grow" style="margin-bottom:4px">
+        <div class="gl">第 5 天<small>休息</small></div>
+        <div class="track">
+          <div class="nz" style="left:0;width:25%"></div><div class="nz" style="left:91.67%;width:8.33%"></div>
+          <div class="restline">全 天 休 息</div>
+        </div>
+      </div>
+      <div class="axis"><div></div><div class="ticks tnum"><span style="left:0">0 点</span><span style="left:25%">6 点</span><span style="left:50%">12 点</span><span style="left:75%">18 点</span><span style="left:100%">24 点</span></div></div>
+      <p class="foot">第 4 天凌晨 0:00–1:00 那一小截，是第 3 天中班的尾巴——所以第 4 天其实是「凌晨 1 点才下班，上午 9:30 又要来学习」。</p>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="no">03</span>五天逐天详解</h2>
+    <p class="sub">每天几点上、几点下、干多久，下一班隔多久，一张卡说清。</p>
+    <div class="cards">
+      <div class="card c-bai">
+        <div class="top"><span class="day">第 1 天</span><span class="dur tnum">9.5 小时 · 全轮最长</span></div>
+        <h3>白班</h3>
+        <div class="time tnum">7:30 – 17:00</div>
+        <p>正常白天班，起得最早。下班后只剩 <b>7.5 小时</b> 就要接凌晨的夜班——这天晚上别熬，<b>吃完饭尽早睡</b>，哪怕只睡四五个小时也比通宵强。</p>
+      </div>
+      <div class="card c-ye">
+        <div class="top"><span class="day">第 2 天</span><span class="dur tnum">7.5 小时</span></div>
+        <h3>夜班</h3>
+        <div class="time tnum">0:30 – 8:00</div>
+        <p>严格说这个班在 <b>第 2 天刚过零点</b> 就开始，实际是第 1 天夜里就得出门。下班是早上 8 点，回家补觉；好消息是下一班隔了 <b>32.5 小时</b>，能缓过来。</p>
+      </div>
+      <div class="card c-zhong">
+        <div class="top"><span class="day">第 3 天</span><span class="dur tnum">8.5 小时 · 跨零点</span></div>
+        <h3>中班</h3>
+        <div class="time tnum">16:30 – <small>次日</small> 1:00</div>
+        <p>下午才上班，上午能睡个懒觉。但下班已经是 <b>第 4 天凌晨 1 点</b>，而第 4 天上午还有学习班，中间只隔 <b>8.5 小时</b>，回家洗漱完能睡的时间不多。</p>
+      </div>
+      <div class="card c-xue">
+        <div class="top"><span class="day">第 4 天</span><span class="dur tnum">2 小时 · 全轮最短</span></div>
+        <h3>学习班</h3>
+        <div class="time tnum">9:30 – 11:30</div>
+        <p>只有上午两个小时。凌晨 1 点刚下中班，<b>别定太晚的闹钟也别睡过头</b>。11:30 结束之后，从这一刻起一直到下一轮白班，中间有 <b>44 小时</b> 完整休息。</p>
+      </div>
+      <div class="card c-xiu wide">
+        <div class="top"><span class="day">第 5 天</span><span class="dur">整休</span></div>
+        <h3>休息</h3>
+        <div class="time">全天不上班</div>
+        <p>一轮里唯一的整休日。加上第 4 天中午下班后的半天，实际连休约 <b>44 小时</b>——这是把作息往回扳的窗口：这天晚上按正常时间睡，第二天 7:30 的白班才起得来。</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="no">04</span>班与班之间，能歇多久</h2>
+    <p class="sub">累不累，主要看间隔。全轮两个「紧口」：白→夜只有 7.5 小时，中→学习只有 8.5 小时；两个「松口」都在 30 小时以上。</p>
+    <div class="gaps">
+      <div class="gap tight">
+        <div class="gt">白班下班 → 夜班上班<small>第 1 天 17:00 → 第 2 天 0:30 · 全轮最紧，含吃饭、通勤、睡觉</small></div>
+        <div class="gv tnum">7.5 h</div>
+        <div class="gbar"><i style="width:17%"></i></div>
+      </div>
+      <div class="gap mid">
+        <div class="gt">中班下班 → 学习班上班<small>第 4 天 1:00 → 第 4 天 9:30 · 同一天里，凌晨下班上午又来</small></div>
+        <div class="gv tnum">8.5 h</div>
+        <div class="gbar"><i style="width:19%"></i></div>
+      </div>
+      <div class="gap">
+        <div class="gt">夜班下班 → 中班上班<small>第 2 天 8:00 → 第 3 天 16:30 · 补觉 + 一整个白天</small></div>
+        <div class="gv tnum">32.5 h</div>
+        <div class="gbar"><i style="width:74%"></i></div>
+      </div>
+      <div class="gap">
+        <div class="gt">学习班下班 → 下一轮白班<small>第 4 天 11:30 → 第 6 天 7:30 · 含第 5 天整休，全轮最松</small></div>
+        <div class="gv tnum">44 h</div>
+        <div class="gbar"><i style="width:100%"></i></div>
+      </div>
+    </div>
+    <div class="tip" style="margin-top:12px"><b>最难熬的是第 1 天晚上：</b>17:00 下班，0:30 就要上夜班。这一觉睡不睡得着，直接决定夜班后半夜（3–6 点）扛不扛得住。当天下午下班别安排别的事，回家吃饭洗澡就躺下。</div>
+  </section>
+
+  <section>
+    <h2><span class="no">05</span>五个班组是怎么错开的</h2>
+    <p class="sub">「五班」就是五个班组。每组都走同一条五天循环，但彼此错开一天——所以每天白、夜、中、学习、休五个位置各有一组人，永远不缺位（下表为错位示意）。</p>
+    <table class="mtable">
+      <thead><tr><th>班组</th><th>第 1 天</th><th>第 2 天</th><th>第 3 天</th><th>第 4 天</th><th>第 5 天</th></tr></thead>
+      <tbody>
+        <tr><td>甲组</td><td><span class="chip bai">白班</span></td><td><span class="chip ye">夜班</span></td><td><span class="chip zhong">中班</span></td><td><span class="chip xue">学习</span></td><td><span class="chip xiu">休息</span></td></tr>
+        <tr><td>乙组</td><td><span class="chip xiu">休息</span></td><td><span class="chip bai">白班</span></td><td><span class="chip ye">夜班</span></td><td><span class="chip zhong">中班</span></td><td><span class="chip xue">学习</span></td></tr>
+        <tr><td>丙组</td><td><span class="chip xue">学习</span></td><td><span class="chip xiu">休息</span></td><td><span class="chip bai">白班</span></td><td><span class="chip ye">夜班</span></td><td><span class="chip zhong">中班</span></td></tr>
+        <tr><td>丁组</td><td><span class="chip zhong">中班</span></td><td><span class="chip xue">学习</span></td><td><span class="chip xiu">休息</span></td><td><span class="chip bai">白班</span></td><td><span class="chip ye">夜班</span></td></tr>
+        <tr><td>戊组</td><td><span class="chip ye">夜班</span></td><td><span class="chip zhong">中班</span></td><td><span class="chip xue">学习</span></td><td><span class="chip xiu">休息</span></td><td><span class="chip bai">白班</span></td></tr>
+      </tbody>
+    </table>
+    <p class="sub" style="margin-top:10px">竖着看任意一天：白、夜、中、学习、休各出现一次——这就是「三倒」能 24 小时连续运转的原因。</p>
+  </section>
+
+  <section>
+    <h2><span class="no">06</span>推算器：任意一天上什么班</h2>
+    <p class="sub">点一下「今天是循环第几天」，下面立刻排出今天起往后 10 天的班。也可以用下面的日期法：填一个你确定是白班（第 1 天）的日期，再查任意一天。</p>
+    <div class="calc">
+      <label id="segLabel">今天是循环的第几天？</label>
+      <div class="seg" role="group" aria-labelledby="segLabel">
+        <button type="button" data-day="0" aria-pressed="true">第 1 天<small>白班</small></button>
+        <button type="button" data-day="1" aria-pressed="false">第 2 天<small>夜班</small></button>
+        <button type="button" data-day="2" aria-pressed="false">第 3 天<small>中班</small></button>
+        <button type="button" data-day="3" aria-pressed="false">第 4 天<small>学习班</small></button>
+        <button type="button" data-day="4" aria-pressed="false">第 5 天<small>休息</small></button>
+      </div>
+      <div class="today-big" id="todayBig"></div>
+      <div class="flist" id="flist"></div>
+
+      <div class="anchor">
+        <label>按日期推算（知道某天是白班就能往后推）</label>
+        <div class="row">
+          <div class="fld"><label for="anchorDate">白班（第 1 天）的日期</label><input type="date" id="anchorDate"></div>
+          <div class="fld"><label for="queryDate">想查的日期</label><input type="date" id="queryDate"></div>
+        </div>
+        <div class="res" id="anchorRes"></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="memo">
+      <div class="m1">速 记 口 诀</div>
+      <div class="m2">白 · 夜 · 中 · 学 · 休</div>
+      <p class="m3">五天一轮，转完一圈回到白班。白班后睡个短觉接夜班，学习班后连休 44 小时。</p>
+    </div>
+  </section>
+
+  <footer>班次时间按你给的排班：白班 7:30–17:00 · 夜班 0:30–8:00 · 中班 16:30–次日 1:00 · 学习班 9:30–11:30 · 第 5 天休息。如遇调班、替班，以当班通知为准。</footer>
+</div>
+
+<script>
+var SHIFTS = [
+  { day: "第 1 天", name: "白班", time: "7:30 – 17:00", cls: "bai", note: "全轮最长的一班，9.5 小时。下班后只有 7.5 小时就接夜班，晚上尽早睡。" },
+  { day: "第 2 天", name: "夜班", time: "0:30 – 8:00", cls: "ye", note: "凌晨 0:30 上班，实际第 1 天夜里就要出门。8:00 下班回家补觉。" },
+  { day: "第 3 天", name: "中班", time: "16:30 – 次日 1:00", cls: "zhong", note: "下午上班、凌晨 1 点下班。上午可以睡懒觉，养足精神再去。" },
+  { day: "第 4 天", name: "学习班", time: "9:30 – 11:30", cls: "xue", note: "只有 2 小时。凌晨 1 点刚下中班，别睡过头；11:30 后开始连休。" },
+  { day: "第 5 天", name: "休息", time: "全天休息", cls: "xiu", note: "整休一天。晚上按正常作息睡，第二天 7:30 白班才起得来。" }
+];
+var WEEK = ["周日","周一","周二","周三","周四","周五","周六"];
+function fmtDate(d){ return (d.getMonth()+1) + " 月 " + d.getDate() + " 日"; }
+function ymd(d){ var m = d.getMonth()+1, day = d.getDate(); return d.getFullYear() + "-" + (m<10?"0"+m:m) + "-" + (day<10?"0"+day:day); }
+function parseYmd(s){ var p = s.split("-"); return new Date(+p[0], +p[1]-1, +p[2]); }
+function dayDiff(a, b){ return Math.round((new Date(b.getFullYear(),b.getMonth(),b.getDate()) - new Date(a.getFullYear(),a.getMonth(),a.getDate())) / 86400000); }
+
+var todayOffset = 0;
+var segBtns = document.querySelectorAll(".seg button");
+function renderForward(){
+  var now = new Date();
+  var s = SHIFTS[todayOffset];
+  document.getElementById("todayBig").innerHTML =
+    '<span class="tb-d">今天 · ' + fmtDate(now) + " " + WEEK[now.getDay()] + " · 循环" + s.day + '</span>' +
+    '<span class="tb-s">' + s.name + '</span><span class="tb-t tnum">' + s.time + '</span>' +
+    '<span class="tb-d">' + s.note + '</span>';
+  var html = "";
+  for (var i = 0; i < 10; i++){
+    var d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i);
+    var sh = SHIFTS[(todayOffset + i) % 5];
+    html += '<div class="frow' + (i===0 ? " is-today" : "") + '">' +
+      '<span class="fd tnum">' + fmtDate(d) + '</span>' +
+      '<span class="fw">' + WEEK[d.getDay()] + '</span>' +
+      '<span><span class="chip ' + sh.cls + '">' + sh.name + '</span></span>' +
+      '<span class="ft tnum">' + sh.time + '</span></div>';
+  }
+  document.getElementById("flist").innerHTML = html;
+}
+segBtns.forEach(function(btn){
+  btn.addEventListener("click", function(){
+    segBtns.forEach(function(b){ b.setAttribute("aria-pressed","false"); });
+    btn.setAttribute("aria-pressed","true");
+    todayOffset = +btn.getAttribute("data-day");
+    renderForward();
+  });
+});
+
+var anchorInput = document.getElementById("anchorDate");
+var queryInput = document.getElementById("queryDate");
+var todayStr = ymd(new Date());
+anchorInput.value = todayStr;
+queryInput.value = todayStr;
+function renderAnchor(){
+  if (!anchorInput.value || !queryInput.value){ return; }
+  var a = parseYmd(anchorInput.value), q = parseYmd(queryInput.value);
+  var diff = dayDiff(a, q);
+  var idx = ((diff % 5) + 5) % 5;
+  var sh = SHIFTS[idx];
+  var round = Math.floor(diff / 5) + 1;
+  var rel = diff === 0 ? "就是白班当天" : (diff > 0 ? "在白班之后第 " + diff + " 天" : "在白班之前第 " + (-diff) + " 天");
+  document.getElementById("anchorRes").innerHTML =
+    fmtDate(q) + " " + WEEK[q.getDay()] + "（" + rel + "）是循环 <b>" + sh.day + " · " + sh.name + '</b>，时间 <b class="tnum">' + sh.time + "</b>。" +
+    (diff >= 0 ? " 这是第 " + round + " 轮。" : "");
+}
+anchorInput.addEventListener("change", renderAnchor);
+queryInput.addEventListener("change", renderAnchor);
+
+renderForward();
+renderAnchor();
+</script>
+</body>
+</html>
