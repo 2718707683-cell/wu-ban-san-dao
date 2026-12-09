@@ -132,9 +132,19 @@ figcaption,.card-pad{padding:12px 14px}
 .reset-confirm{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
 .reset-confirm p{margin:0;font-size:14.5px}
 nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--border);padding-bottom:env(safe-area-inset-bottom);z-index:10}
-nav.tabs .inner{max-width:860px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr)}
-nav.tabs button{padding:14px 4px;font-size:16px;color:var(--dim);min-height:52px}
+nav.tabs .inner{max-width:860px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
+nav.tabs button{padding:14px 2px;font-size:15px;color:var(--dim);min-height:52px}
 nav.tabs button.active{color:var(--accent);font-weight:700;box-shadow:inset 0 3px 0 var(--accent)}
+.rail.three{grid-template-columns:repeat(3,1fr)}
+.sub-h{font-size:16px;font-weight:700;margin:20px 0 0}
+.table-wrap{margin-top:14px;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;background:var(--surface)}
+table.risk-table{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.55}
+.risk-table th,.risk-table td{padding:9px 10px;text-align:left;vertical-align:top;border-top:1px solid var(--border);word-break:break-word}
+.risk-table thead th{border-top:none;background:var(--surface2);font-weight:600;white-space:nowrap}
+.risk-table td:first-child{font-weight:600}
+.risk-table th:nth-child(1),.risk-table td:nth-child(1){width:22%}
+.risk-table th:nth-child(2),.risk-table td:nth-child(2){width:12%}
+.risk-table th:nth-child(3),.risk-table td:nth-child(3){width:30%}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 </style>
 </head>
@@ -161,7 +171,7 @@ const DAYS = [
         h: "上岗前先记规矩，再记设备",
         body: [
           "两票三制：工作票、操作票；交接班制度、巡回检查制度、设备定期试验轮换制度。这是运行岗的底线规矩，考试和现场都先问这个。",
-          "四不伤害：不伤害自己、不伤害他人、保护自己不被伤害、保护他人不被伤害。基本常识顺手记牢：大部分阀门顺时针转动是关闭；安全帽有效期 2.5 年，过期不用；MPa 是压力单位，1MPa＝1000kPa，电压单位是伏特（V）。",
+          "四不伤害：不伤害自己、不伤害他人、不被他人伤害、保护他人不被伤害。基本常识顺手记牢：大部分阀门顺时针转动是关闭；安全帽有效期 2.5 年，过期不用；MPa 是压力单位，1MPa＝1000kPa，电压单位是伏特（V）。",
         ],
       },
       {
@@ -497,6 +507,23 @@ const DAYS = [
     goal: "废水污水回收去向、药品接卸防护、事故处理原则，再对一遍试卷考点和测绝缘问答。",
     sections: [
       {
+        h: "安全基础：两票三制、四懂四会",
+        body: [
+          "两票三制：工作票，操作票；交接班制度，巡回检查制度，设备定期试验轮换制度。",
+          "“三违”：违章指挥、违章作业、违反劳动纪律。",
+          "“双重预防机制”：安全风险分级管控和隐患排查治理。",
+          "“三道防线”：安全风险管控、隐患排查治理、应急处置与救援。",
+          "安全目标（六零目标）：人员零伤害、机组零非停、消防零火险、环保零事件、保供零通报、职业病零病例。",
+          "四不放过：事故原因未查清不放过，责任人员未处理不放过，整改措施未落实不放过，有关人员未收到教育不放过。",
+          "四不伤害：不伤害自己，不伤害他人，不被他人伤害，保护他人不被伤害。",
+          "急救常识：所有工作人员应学会触电，窒息急救法，心肺复苏法，并熟悉有关烧伤，烫伤，外伤，气体中毒等急救常识。",
+          "消防四懂：懂本场所（岗位）的火灾危险性；懂预防火灾的措施；懂扑救火灾的方法；懂逃生疏散的方法。",
+          "消防四会：会报火警119、会使用消防器材、会扑救初期火灾、会组织疏散逃生。",
+          "电力生产方针：电力生产需坚持安全第一，预防为主，综合治理的方针。",
+          "着装标准：进入生产现场工作人员的着装要求：工作时必须穿着工作服，衣服和袖口必须扣好；禁止戴围巾和穿长衣服。工作服禁止使用尼龙、化纤或棉、化纤混纺的衣料制做，以防工作服遇火燃烧加重烧伤程度。工作人员进入生产现场禁止穿拖鞋、凉鞋，女工作人员禁止穿裙子、穿高跟鞋。长发必须盘在工作帽内。做需接触高温物体的工作时，应戴手套和穿专用的防护工作服。",
+        ],
+      },
+      {
         h: "废水污水处理后全部回收",
         body: [
           "工业废水 A 池 3000m³ 备用、B 池 2000m³ 兼脱硫事故池、C 池 3000m³ 收经常性废水。流程：pH 调整→絮凝→反应→斜板澄清→最终中和→清净水池回收。",
@@ -518,6 +545,89 @@ const DAYS = [
           "380V 电机测绝缘（试卷问答）：停电挂牌上锁、验电无电，拆外部电缆和星三角连接片，清理接线盒；500V 兆欧表先校验开路 ∞、短接归零，绕组对地放电 ≥2 分钟；对地测 U、V、W，相间测 U-V、V-W、W-U，匀速 120r/min 摇 60 秒读数；低压电机绝缘 ≥0.5MΩ 合格，变频器、探头、编码器等电子元件先拆除。",
         ],
       },
+      {
+        h: "风险点（一）化学灼伤与中毒（酸碱泄漏、有毒气体挥发）",
+        body: [
+          "化学区域是火电厂涉及强酸强碱、有毒有害气体、高温高压设备的高风险区域，需按照双重预防机制（风险分级管控+隐患排查治理）来系统管理。",
+          "风险描述：酸碱储罐、计量箱、管道阀门泄漏导致人员皮肤/眼部灼伤；氨水、液氨、盐酸挥发有毒气体致人员中毒；化验室强酸强碱操作不当造成化学伤害。",
+          "管控措施：",
+          "• 酸碱区域设置围堰、防泄漏托盘，储罐区设泄漏报警和应急收集池，定期检查防腐涂层完好性。",
+          "• 酸碱操作岗位配备防酸碱手套、防护面罩/护目镜、防酸碱服、防化靴，设置紧急冲淋洗眼器并保证15秒内可达。",
+          "• 氨水/液氨储存区设氨气泄漏检测报警装置，浓度超标自动启动喷淋稀释系统，区域设风向标和风向标警示标识。",
+          "• 严格执行“双人操作、一人监护”制度，酸碱加药、取样、配药须佩戴全套防护装备，严禁徒手接触化学药品。",
+          "• 化验室通风橱操作挥发性化学品，废液分类收集、标识清晰，严禁向下水道倾倒酸碱废液。",
+        ],
+      },
+      {
+        h: "风险点（二）高温高压伤害（汽水系统烫伤、压力容器爆炸）",
+        body: [
+          "风险描述：除氧器、加热器、取样架高温汽水管道泄漏烫伤；压力容器（储气罐、加药罐）超压运行导致爆炸；高温取样操作不当造成烫伤。",
+          "管控措施：",
+          "• 高温高压管道、阀门、法兰加装保温层和防护罩，保温层外表面温度不超过50℃，设置“高温危险”警示标识。",
+          "• 压力容器定期检验（年度检查+全面检验），安全阀、压力表定期校验并铅封，超压联锁保护装置完好投运。",
+          "• 汽水取样操作戴隔热手套、面罩，侧身缓慢开启取样阀，先开冷却水再开取样阀，防止汽水喷溅。",
+          "• 除氧器、加热器水位、压力、温度参数纳入DCS监控，超参数自动报警联锁，运行人员每两小时巡检确认。",
+        ],
+      },
+      {
+        h: "风险点（三）有毒有害气体中毒（氨气、氯气、硫化氢）",
+        body: [
+          "风险描述：液氨/氨水储罐泄漏导致氨气扩散中毒；水处理加氯系统泄漏氯气；污水系统、地下池硫化氢积聚致人员中毒窒息。",
+          "管控措施：",
+          "• 液氨储罐区设氨气浓度检测报警（一级报警25ppm、二级报警35ppm），报警联动喷淋稀释和事故风机，储罐设液位、压力、温度远传监控。",
+          "• 氯气系统采用负压投加方式，设氯气泄漏吸收中和装置，氯瓶间设漏氯检测报警和强制通风系统。",
+          "• 地下池、污水井、阀门井等有限空间作业前必须进行气体检测（氧含量、有毒气体、可燃气体），办理有限空间作业票，设专人监护，携带四合一气体检测仪和正压式呼吸器。",
+          "• 氨区、氯区设应急物资柜（防化服、正压式呼吸器、滤毒罐、堵漏工具），每季度演练一次泄漏应急处置。",
+        ],
+      },
+      {
+        h: "风险点（四）火灾爆炸（氢气爆炸、油品火灾、电气火灾）",
+        body: [
+          "风险描述：制氢站氢气泄漏遇明火爆炸；油库区（透平油、变压器油）泄漏遇高温引燃；电气设备短路、化学品混放引发火灾。",
+          "管控措施：",
+          "• 制氢站设氢气浓度检测报警，浓度≥1%报警、≥2%联锁停机，站内电气设备全部防爆型，严禁明火，氢气管道设阻火器。",
+          "• 油库区设防火堤、泡沫灭火系统、可燃气体检测报警，油罐接地可靠，动火作业办理一级动火票，彻底清理周边可燃物。",
+          "• 化学药品分类储存，氧化剂与还原剂、酸与碱分开存放，易燃化学品（酒精、丙酮）限量领用、专柜上锁管理。",
+          "• 电气设备定期检查绝缘，电缆沟防火封堵完好，配电室配CO₂灭火器，严禁私拉乱接电线。",
+        ],
+      },
+      {
+        h: "风险点（五）职业健康（噪声、化学粉尘、辐射）与环境污染",
+        body: [
+          "风险描述：泵房、风机房噪声超标致听力损伤；化学药品粉尘（石灰、活性炭）吸入致尘肺；化验室辐射源（如测厚仪放射源）管理不善致辐射伤害；化学废水、废液违规排放造成环境污染。",
+          "管控措施：",
+          "• 高噪声区域（泵房、罗茨风机房）设置隔音值班室，巡检人员佩戴耳塞/耳罩，每两年进行职业健康体检。",
+          "• 石灰、活性炭加料点设除尘装置，操作人员佩戴防尘口罩，定期检测岗位粉尘浓度。",
+          "• 放射源实行“双人双锁”管理，建立台账，定期检测辐射剂量，操作人员佩戴个人剂量计。",
+          "• 化学废水分类收集、中和处理达标后排放，废液按危废管理，委托有资质单位处置，严禁偷排漏排。",
+        ],
+      },
+      {
+        h: "风险分级与四色管理",
+        body: [
+          { sub: "风险分级（四级，按D值或矩阵法划分）" },
+          { table: {
+            head: ["等级", "颜色", "定义", "典型示例"],
+            rows: [
+              ["重大风险（一级）", "🔴红", "可能致人死亡/重大火灾爆炸/群体中毒", "液氨储罐大量泄漏、制氢站氢气爆炸、酸碱大量泄漏致人员重伤"],
+              ["较大风险（二级）", "🟠橙", "可能造成重伤/较严重设备损坏/局部中毒", "压力容器超压运行、有限空间作业气体检测缺失、氯气系统泄漏"],
+              ["一般风险（三级）", "🟡黄", "可能造成轻伤或一般障碍", "取样架蒸汽泄漏烫伤、个别防护装备缺失、化验室通风橱故障"],
+              ["低风险（四级）", "🟢蓝", "可接受微小风险", "楼梯踏空滑跌（已设扶手）、化验室轻微试剂洒落"],
+            ],
+          } },
+          "风险辨识方法：以化学系统各功能区域为单元（制水车间、酸碱储存区、氨区、油库区、化验室、废水处理站、制氢站），采用JHA工作危害分析+SCL安全检查表。辨识范围包括：设备设施（反渗透装置、离子交换器、酸碱储罐、液氨储罐、压力容器、制氢设备、油泵、加药装置等）；作业活动（酸碱加药操作、液氨卸车、油泵启停、压力容器检验、有限空间作业、动火作业、化验分析、制氢设备巡检等）；环境因素（酸碱蒸汽、氨气、氯气、氢气、噪声、高温、潮湿等）；管理因素（两票执行、危化品台账、安全培训、应急预案演练、个体防护配备、危废处置等）。形成《化学系统危险源辨识清单》，清单由L（可能性）×E（暴露频度）×C（后果）=D（风险值）等要素组成。参照《防止电力生产事故的二十五项重点要求》《危险化学品安全管理条例》及公司风险分级管控制度。",
+          { sub: "分级管控措施（“一风险一清单，一岗位一卡片”，写入操作票和岗位风险告知卡）" },
+          "• 一级（红）——公司级管控：制定专项应急预案，立即整改或停产整顿，分管领导挂牌督办，纳入安委会审议，必要时启动公司级应急响应。",
+          "• 二级（橙）——部门级管控：增设防护设施、修订运行规程、制定技术措施，部门专业负责，限期整改并复查，涉及危化品的报安监部备案。",
+          "• 三级（黄）——班组级管控：列入巡检清单制定标准，化学运行主副值督促落实，发现缺陷及时处理，做好交接班记录。",
+          "• 四级（蓝）——岗位级管控：佩戴劳保用品、按规程操作，保持警惕，发现异常及时报告。",
+          { sub: "动态管理与闭环（查+改）" },
+          "• 公示与培训：在酸碱区、氨区、油库区、化验室等区域张贴风险四色分布图和岗位风险告知卡，全员培训考试，危化品操作人员持证上岗。",
+          "• 两票融合：严格把控工作票、操作票中“风险点及预控措施”是否齐全，措施是否执行到位，签字确认，作业前交底。涉及有限空间、动火、高处等特殊作业必须办理相应作业票。",
+          "• 定期复评：每年或设备/工艺/人员/法规变更时重新辨识评价；新隐患纳入风险库动态更新。危化品储存量、种类变化须重新评估。",
+          "• 监督考核：部门、专业定期抽查管控措施落实情况，执行不力、不正确的按照部门制度考核；重大风险管控失效按事故未遂论处。危化品管理纳入年度安全绩效考核。",
+        ],
+      },
     ],
     numbers: [
       { k: "工业废水池", v: "A 3000 备用 · B 2000 兼脱硫事故 · C 3000" },
@@ -531,6 +641,16 @@ const DAYS = [
     traps: [
       "事故处理顺序：先保人、再保设备；酸碱泄漏先切断来源、穿戴防护再进现场。",
       "测绝缘前变频器、探头、编码器等电子元件先拆除，放电 ≥2 分钟。",
+      "严禁工作人员不戴安全帽、不系下颚带进入工作现场；进入酸碱区、氨区、氯区不穿戴防化装备。",
+      "严禁未经许可进行酸碱、液氨、氯气等危险化学品装卸、倒罐、转移作业；严禁无监护单人操作危险化学品。",
+      "严禁在氨区、氢站、油库等易燃易爆区域吸烟、使用明火、使用非防爆通信工具；严禁携带火种进入危化品储存区。",
+      "严禁解除液氨储罐、压力容器、制氢设备等安全联锁保护装置强行运行设备；严禁安全阀、压力表超期未校验继续使用。",
+      "严禁工作人员酒后上岗，精神不佳者、未接受危化品安全培训者禁止上岗操作危险化学品。",
+      "严禁无有限空间作业票进入地下池、污水井、阀门井等有限空间作业；严禁气体检测不合格进入有限空间。",
+      "严禁运行人员单独进行停送电、倒闸操作等电气操作，必须两人及以上；禁止无操作票进行电气操作。",
+      "严禁化验室将酸与碱、氧化剂与还原剂、易燃物与氧化剂混放；严禁向下水道倾倒酸碱废液。",
+      "严禁运行人员瞒报设备发生的重大缺陷故障；液氨泄漏、氢气系统异常、压力容器超压等须立即报告并启动应急预案。",
+      "严禁危化品运输车辆未接地、未熄火进行装卸作业；液氨卸车必须全程监护，泄漏时立即停止作业、启动应急喷淋。",
     ],
     quiz: [
       q("d7-1", 7, "fill", "碱储罐容积为__m³。", "30", "试卷填空原题，碱储罐 30m³。", { accept: ["30"] }),
@@ -545,6 +665,11 @@ const DAYS = [
         answer: 1,
       }),
       q("d7-6", 7, "judge", "生活污水处理后全部回收利用，不外排。", "对", "出水达一级 A，回收绿化或回用，废水零排放。", { answer: 0 }),
+      q("d7-r1", 7, "choice", "液氨储罐区氨气浓度检测报警，一级报警值是多少？", "B. 25ppm", "一级报警25ppm、二级报警35ppm。", { options: ["15ppm", "25ppm", "35ppm", "50ppm"], answer: 1 }),
+      q("d7-r2", 7, "choice", "制氢站氢气浓度达到多少时联锁停机？", "C. ≥2%", "浓度≥1%报警、≥2%联锁停机。", { options: ["≥1%", "≥1.5%", "≥2%", "≥4%"], answer: 2 }),
+      q("d7-r3", 7, "choice", "酸碱区域设置的紧急冲淋洗眼器，应保证多少秒内可达？", "B. 15秒", "紧急冲淋洗眼器保证15秒内可达。", { options: ["10秒", "15秒", "30秒", "60秒"], answer: 1 }),
+      q("d7-r4", 7, "choice", "液氨储罐大量泄漏属于哪一级风险？", "A. 重大风险（一级，红色）", "重大风险（一级）典型示例：液氨储罐大量泄漏。", { options: ["重大风险（一级，红色）", "较大风险（二级，橙色）", "一般风险（三级，黄色）", "低风险（四级，蓝色）"], answer: 0 }),
+      q("d7-r5", 7, "choice", "高温高压管道保温层外表面温度不得超过多少？", "B. 50℃", "保温层外表面温度不超过50℃。", { options: ["40℃", "50℃", "60℃", "80℃"], answer: 1 }),
     ],
   },
 ];
@@ -615,11 +740,180 @@ const EXAM_ESSAY = [
   },
 ];
 
+// —— 三级安规考试题库（文档4一级 / 文档5二级 / 文档6三级，共 86 题）——
+// 题干、选项、答案按原题逐字收录；一级原第 18、19、21 题为多选题，改以简答形式收录。
+// 二级选择题、判断题原文件只有答案无题干，未编入。day 统一记 7，错题回第 7 天复习。
+const ANQUAN_GROUPS = [
+  {
+    key: "a1", title: "一级安规考试", source: "《北京腾疆项目部安规考试题（一级答案）》", essayTitle: "简答题",
+    choice: [
+      q("a1-c1", 7, "choice", "新建、改建、扩建工程的___设施必须与主体工程同时设计、同时施工、同时投入生产和使用。", "C. 安全", "", { options: ["消防", "文明", "安全"], answer: 2 }),
+      q("a1-c2", 7, "choice", "在楼板和结构上打孔或在规定地点以外安装起重滑车或堆放重物时，必须事先经过本单位有关___部门的审核许可。", "B. 技术部门", "", { options: ["安监部门", "技术部门", "运行部门", "计经部门"], answer: 1 }),
+      q("a1-c3", 7, "choice", "凡在离坠落基准面___米及以上地点进行的工作，都应视作高处作业。", "B. 2米", "", { options: ["1.5米", "2米", "3米"], answer: 1 }),
+      q("a1-c4", 7, "choice", "在没有脚手架或者在没有栏杆的脚手架上工作，高度超过___米时，必须使用安全带，或采取其他可靠的安全措施。", "A. 1.5米", "", { options: ["1.5米", "2米", "1米"], answer: 0 }),
+      q("a1-c5", 7, "choice", "运用中的电气设备是指全部带有电压、一部分带有电压或___即带有电压的电气设备。", "A. 一经操作", "", { options: ["一经操作", "一经合闸", "反复操作"], answer: 0 }),
+      q("a1-c6", 7, "choice", "作业现场的生产条件、安全设施、作业机具和安全工器具等应符合国家或行业标准规定的要求，安全工器具和劳动防护用品在使用前应___合格、齐备。", "B. 确认", "", { options: ["检查", "确认", "演示"], answer: 1 }),
+      q("a1-c7", 7, "choice", "当验明设备确无电压后，应立即将检修设备接地（装设接地线或合接地刀闸）并___。电缆及电容器接地前应逐相充分放电，星形接线电容器的中性点应接地。", "C. 三相短路", "", { options: ["悬挂标示牌", "许可工作", "三相短路"], answer: 2 }),
+      q("a1-c8", 7, "choice", "发生人身触电时，应立即断开___电源。", "A. 有关设备的", "", { options: ["有关设备的", "总", "分路"], answer: 0 }),
+      q("a1-c9", 7, "choice", "工作连续中断___以上又重新工作者，需重新进行安规考试。", "D. 3个月", "", { options: ["12个月", "9个月", "6个月", "3个月"], answer: 3 }),
+      q("a1-c10", 7, "choice", "发现室外高压架空导线断线落地时，人不能接近导线地点___以内。", "C. 8M", "", { options: ["4M", "6M", "8M"], answer: 2 }),
+      q("a1-c11", 7, "choice", "触电急救单人复苏操作时，胸外按压与口对口人工呼吸的比例为___。", "D. 30：2", "", { options: ["10：2", "15：2", "15：1", "30：2"], answer: 3 }),
+      q("a1-c12", 7, "choice", "电气设备发生火灾时应首先报___和有关调度，并立即将有关设备的电源切断，采取紧急隔离措施。", "B. 当值值长", "", { options: ["消防部门负责人", "当值值长", "安监部负责人", "公司领导"], answer: 1 }),
+      q("a1-c13", 7, "choice", "在工作间断期间，若有紧急需要，运行人员可在工作票未交回的情况下合闸送电，但应___方可执行，并应采取相应的措施。", "B. 先通知工作负责人，在得到工作班全体人员离开工作地点、可以送电的答复后", "", { options: ["先将工作班全体人员已经离开工作地点的确切根据通知工作负责人，在得到他们可以送电的答复后", "先通知工作负责人，在得到工作班全体人员离开工作地点、可以送电的答复后", "先由运行值班负责人将工作班全体人员已经离开工作地点的确切根据通知当值调度员，在得到调度员可以送电的确切指令后"], answer: 1 }),
+      q("a1-c14", 7, "choice", "工作票开工后，___运行或检修人员单方面变动安全措施。", "B. 严禁", "", { options: ["紧急情况下可以", "严禁", "允许"], answer: 1 }),
+      q("a1-c15", 7, "choice", "___在电动机和热机转动设备连接的情况下试转电机的转向。", "B. 严禁", "", { options: ["可以", "严禁", "不应"], answer: 1 }),
+      q("a1-c16", 7, "choice", "在脱硫烟道内部作业必须使用___V的防爆照明灯具。", "D. 12", "", { options: ["48", "36", "24", "12"], answer: 3 }),
+      q("a1-c17", 7, "choice", "在工作地点，最多只许有___个氧气瓶。", "B. 2", "", { options: ["1", "2", "3"], answer: 1 }),
+      q("a1-c20", 7, "choice", "《安全生产法》规定的生产安全一般事故、较大事故、重大事故、特别重大事故的划分标准由___规定。", "C. 国务院", "", { options: ["全国人大", "全国人大常委会", "国务院", "国家安全生产监督管理总局"], answer: 2 }),
+      q("a1-c22", 7, "choice", "当浓酸溅到眼睛内或皮肤上时，应迅速用大量的清水冲洗，再以___的碳酸氢钠溶液清洗。经过上述紧急处理后，应立即送医务所急救。", "A. 0.5%", "", { options: ["0.5%", "0.05%", "0.1%"], answer: 0 }),
+      q("a1-c23", 7, "choice", "机械设备各转动部位（如传送带、齿轮机、联轴器、飞轮等）必须装设___。", "A. 防护装置", "", { options: ["防护装置", "保护装置", "制动装置"], answer: 0 }),
+      q("a1-c24", 7, "choice", "专责监护人临时离开时，应通知被监护人员___，待专责监护人回来后方可恢复工作。", "B. 停止工作或离开工作现场", "", { options: ["指定能胜任的人临时代替", "停止工作或离开工作现场", "安全注意事项后方能离开"], answer: 1 }),
+      q("a1-c25", 7, "choice", "国家颁布的《安全色》标准中，表示促使人们提高对可能发生危险的警惕性的标志颜色是___。", "C. 黄色", "", { options: ["红色", "兰色", "黄色", "绿色"], answer: 2 }),
+    ],
+    judge: [
+      q("a1-j1", 7, "judge", "工作人员利用钓钩来上升或下降时，必须采取安全措施。", "错", "", { answer: 1 }),
+      q("a1-j2", 7, "judge", "动火工作票可以代替检修工作票。", "错", "", { answer: 1 }),
+      q("a1-j3", 7, "judge", "测量绝缘时，必须将被测设备从各方面断开，验明无电压，确实证明设备无人工作后，方可进行。", "对", "", { answer: 0 }),
+      q("a1-j4", 7, "judge", "需要运行人员在操作调整上采取措施保障人身及设备安全的检修工作，必须填用工作票。", "对", "", { answer: 0 }),
+      q("a1-j5", 7, "judge", "检修工作开始前，工作负责人和工作许可人应共同到现场检查安全措施。", "对", "", { answer: 0 }),
+      q("a1-j6", 7, "judge", "触电者未脱离电源前，救护人员不准直接用手触及伤员。", "对", "", { answer: 0 }),
+      q("a1-j7", 7, "judge", "泡沫灭火器适用于扑救易燃液体、可燃气体和电气设备的初起火灾。", "错", "", { answer: 1 }),
+      q("a1-j8", 7, "judge", "事故抢修工作（指生产主辅设备等发生故障被迫紧急停止运行，需立即恢复的抢修和排除故障的工作）可不填用工作票，但必须经值长同意，并填用事故应急抢修单，做好安全措施。", "对", "", { answer: 0 }),
+      q("a1-j9", 7, "judge", "发现初起火灾应当立即报警并及时扑救。", "对", "", { answer: 0 }),
+      q("a1-j10", 7, "judge", "在发生人身触电事故时，为了解救触电人，可以不经许可，即行断开有关设备的电源，但事后必须立即报告上级。", "对", "", { answer: 0 }),
+    ],
+    essay: [
+      {
+        id: "a1-a1",
+        day: 7,
+        text: "现场职业危害因素有哪些？在个体防护上应采取哪些措施防止职业病的发生？",
+        answer: "危害因素有：煤尘、粉尘、噪声、高温、工频电场、酸、碱、氨等因素。在个体防护方面应采取以下措施：1、进行接触噪声的工作时必须戴好防噪声耳塞。2、进行接触酸碱的工作时必须穿戴好耐酸碱鞋、耐酸碱手套。3、进行接触粉尘的工作时必须戴好防尘口罩。4、进行接触氨、肼的工作时必须戴好防毒面具。",
+      },
+      {
+        id: "a1-a2",
+        day: 7,
+        text: "工作人员应学会并熟悉哪些急救常识？",
+        answer: "所有工作人员都应学会触电、窒息急救法、心肺复苏法，并熟悉有关烧伤、烫伤、外伤、气体中毒等急救常识。",
+      },
+      {
+        id: "a1-a3",
+        day: 7,
+        text: "（原一级选择题第 18 题，原题为多选题，答案 ABC；现有 choice 格式只支持单选，故以问答形式收录）防止火灾的基本措施是___、阻止火势、爆炸波的蔓延。",
+        answer: "控制可燃物、隔绝空气、消除火源。",
+      },
+      {
+        id: "a1-a4",
+        day: 7,
+        text: "（原一级选择题第 19 题，原题为多选题，答案 ABC；现有 choice 格式只支持单选，故以问答形式收录）心肺复苏的三个关键步骤是___。",
+        answer: "开放气道、人工呼吸、胸外按压。",
+      },
+      {
+        id: "a1-a5",
+        day: 7,
+        text: "（原一级选择题第 21 题，原题为多选题，答案 ACDE；现有 choice 格式只支持单选，故以问答形式收录）根据《安全生产法》的规定，事故调查处理应当遵循的原则有___。",
+        answer: "科学严谨、实事求是、注重实效、依法依规。",
+      },
+    ],
+  },
+  {
+    key: "a2", title: "二级安规考试", source: "《考试题（二级）答案》", essayTitle: "问答题",
+    fill: [
+      q("a2-f1", 7, "fill", "电力生产必须坚持___的方针。", "安全第一、预防为主、综合治理", "", { accept: ["安全第一、预防为主、综合治理"] }),
+      q("a2-f2", 7, "fill", "所有工作人员都应具备必要的安全救护知识，应学会紧急救护方法，特别要学会___、___、___等，并熟悉有关烧伤、烫伤、外伤、气体中毒等急救常识。", "触电急救法、窒息急救法、心肺复苏法", "", { accept: ["触电急救法、窒息急救法、心肺复苏法"] }),
+      q("a2-f3", 7, "fill", "企业必须对所有新员工进行___的三级安全教育培训。", "厂（公司）、车间（部门）、班组（岗位）", "", { accept: ["厂（公司）、车间（部门）、班组（岗位）", "厂、车间、班组"] }),
+      q("a2-f4", 7, "fill", "所有楼梯、平台、通道、栏杆都应保持___，铁板必须___。", "完整；铺设牢固", "", { accept: ["完整；铺设牢固"] }),
+      q("a2-f5", 7, "fill", "所有升降口、大小孔洞、楼梯和平台，必须装设不低于___高的栏杆和不低于___高的脚步护板。", "1050mm；100mm", "", { accept: ["1050mm；100mm"] }),
+      q("a2-f6", 7, "fill", "禁止在栏杆上、管道上、靠背轮上、安全罩上或运行中设备的轴承上___和___，如必须在管道上工作时，必须做好___。", "行走；坐立；安全措施", "", { accept: ["行走；坐立；安全措施"] }),
+      q("a2-f7", 7, "fill", "严禁用湿手去摸触___以及其他电气设备。", "电源开关", "", { accept: ["电源开关"] }),
+      q("a2-f8", 7, "fill", "电源开关外壳和电线绝缘有___或___时应立即找电气人员修好，否则___。", "破损不完整；带电部分外露；不准使用", "", { accept: ["破损不完整；带电部分外露；不准使用"] }),
+      q("a2-f9", 7, "fill", "作业人员的着装不应有可能被转动的机器___的部分和可能卡住的部分，进入生产现场必须穿着材质合格的工作服，衣服和___必须扣好；禁止戴围巾，穿着___、裙子。", "绞住；袖口；长衣服", "", { accept: ["绞住；袖口；长衣服"] }),
+      q("a2-f10", 7, "fill", "高处作业人员配备的安全帽、___、___、攀登自锁器、___等应检验合格并符合要求；使用前应检查确认。安全带、安全绳必须系在牢固物件上，___。安全带应采取___的方式，安全带的使用长度应事前调整合适，必要时加___，避免在高空坠落防护范围内造成二次冲击或应力伤害。作业人员应随时检查安全带、安全绳是否拴牢，在转移作业位置时不得失去安全保护。", "安全带；安全绳；防坠器；防止脱落；高挂低用；缓冲器", "", { accept: ["安全带；安全绳；防坠器；防止脱落；高挂低用；缓冲器"] }),
+    ],
+    essay: [
+      {
+        id: "a2-a1",
+        day: 7,
+        text: "在那些情况下必须使用工作票？",
+        answer: "在热力、机械和热控设备、系统上进行安装、检修、维护、试验工作，需要对设备、系统采取安全措施或需要运行人员在运行方式、操作调整上采取保障人身、设备安全措施的工作时，必须使用工作票。",
+      },
+      {
+        id: "a2-a2",
+        day: 7,
+        text: "遇电气设备着火时需采取哪些措施？",
+        answer: "遇有电气设备着火时，应立即将有关设备的电源切断，然后进行救火。对可能带电的电气设备以及发电机、电动机等，应使用干式灭火器、二氧化碳灭火器或六氟丙烷灭火器灭火；对油开关、变压器（已隔绝电源）可使用干式灭火器、六氟丙烷灭火器等灭火，不能扑灭时再用泡沫式灭火器灭火，不得已时可用干砂灭火；地面上的绝缘油着火，应用干砂灭火。扑救可能产生有毒气体的火灾（如电缆着火等）时，扑救人员应使用正压式空气呼吸器。",
+      },
+    ],
+  },
+  {
+    key: "a3", title: "三级安规考试", source: "《北京腾疆项目部安规考试题（三级答案）》", essayTitle: "问答题",
+    choice: [
+      q("a3-c1", 7, "choice", "电力生产必须坚持“___”的方针。", "B. 安全第一、预防为主、综合治理", "", { options: ["安全第一、预防为主", "安全第一、预防为主、综合治理", "预防为主、防消结合"], answer: 1 }),
+      q("a3-c2", 7, "choice", "新建、改建、扩建工程的___设施必须与主体工程同时设计、同时施工、同时投入生产和使用。", "C. 安全", "", { options: ["消防", "文明", "安全"], answer: 2 }),
+      q("a3-c3", 7, "choice", "楼板、平台应有明显的___标志。", "A. 允许荷载", "", { options: ["允许荷载", "消防", "安全"], answer: 0 }),
+      q("a3-c4", 7, "choice", "在楼板和结构上打孔或在规定地点以外安装起重滑车或堆放重物时，必须事先经过本单位有关___部门的审核许可。", "B. 技术部门", "", { options: ["安监部门", "技术部门", "运行部门", "计经部门"], answer: 1 }),
+      q("a3-c5", 7, "choice", "下列描述错误的是___。", "C. 在不影响消防应急的情况下，可以将消防工具移作他用", "", { options: ["生产厂房及仓库应备有必要的消防设施和消防防护装备", "消防设施和防护装备应定期检查和试验，保证随时可用", "在不影响消防应急的情况下，可以将消防工具移作他用", "严禁放置杂物妨碍消防设施、工具的使用"], answer: 2 }),
+      q("a3-c6", 7, "choice", "电气工器具绝缘检测周期是___。", "B. 6个月", "", { options: ["1年", "6个月", "3个月"], answer: 1 }),
+      q("a3-c7", 7, "choice", "在潮湿的金属容器内、有爆炸危险的场所（如煤粉仓、沟道内）、脱硫烟道系统等处工作时，使用行灯电压不应超过___V。", "C. 12伏", "", { options: ["36伏", "24伏", "12伏", "220伏"], answer: 2 }),
+      q("a3-c8", 7, "choice", "___系统不备用时，严禁在脱硫吸收塔内进行动火作业。", "C. 除雾器冲洗水", "", { options: ["消防水、除雾器冲洗水", "消防水", "除雾器冲洗水"], answer: 2 }),
+      q("a3-c9", 7, "choice", "在风力超过___级时禁止露天进行焊接或气割。", "A. 5级", "", { options: ["5级", "6级", "7级"], answer: 0 }),
+      q("a3-c10", 7, "choice", "氧气瓶、乙炔气瓶、氮气瓶、二氧化碳气瓶应分别涂___颜色？", "A. 天蓝色；白色；黑色；铝白色", "", { options: ["天蓝色；白色；黑色；铝白色", "天蓝色；铝白色；白色；黑色", "铝白色；白色；黑色；天蓝色"], answer: 0 }),
+      q("a3-c11", 7, "choice", "工作负责人变更，应经___同意并通知___，在工作票上办理变更手续。工作负责人的变更情况应记入运行值班日志。", "C. 工作票签发人、工作许可人", "", { options: ["工作负责人、工作票签发人", "工作负责人、值长", "工作票签发人、工作许可人"], answer: 2 }),
+      q("a3-c12", 7, "choice", "不属工作许可人安全职责___。", "A. 工作是否必要和可能", "", { options: ["工作是否必要和可能", "检修设备与运行设备确已隔断", "安全措施确已完善和正确地执行", "对工作负责人正确说明哪些设备有压力、高温和有爆炸危险等"], answer: 0 }),
+      q("a3-c13", 7, "choice", "在转动机械试运行起动时所有人员应先远离，站在转动机械的___位置，并有一人站在事故按钮位置，以防止转动部分飞出伤人。", "A. 轴向", "", { options: ["轴向", "纵向", "侧面"], answer: 0 }),
+      q("a3-c14", 7, "choice", "___在电动机和热机转动设备连接的情况下试转电机的转向。", "B. 严禁", "", { options: ["可以", "严禁", "不应"], answer: 1 }),
+      q("a3-c15", 7, "choice", "在脱硫烟道内部作业必须使用___V的防爆照明灯具。", "D. 12", "", { options: ["48", "36", "24", "12"], answer: 3 }),
+      q("a3-c16", 7, "choice", "在室内高压设备上工作，应在工作地点两旁及对侧运行设备间隔的遮栏上和禁止通行的过道遮栏上悬挂“___”的标示牌。", "B. 止步，高压危险！", "", { options: ["禁止攀登，高压危险！", "止步，高压危险！", "禁止合闸，有人工作！"], answer: 1 }),
+      q("a3-c17", 7, "choice", "使用中的氧气瓶和乙炔气瓶应垂直放置并固定起来，氧气瓶和乙炔气瓶的距离不得小于___m。", "A. 5", "", { options: ["5", "8", "10", "15"], answer: 0 }),
+      q("a3-c18", 7, "choice", "在工作地点，最多只许有___个氧气瓶。", "B. 2", "", { options: ["1", "2", "3"], answer: 1 }),
+      q("a3-c19", 7, "choice", "在电气设备上工作应有保证安全的___措施。", "C. 制度", "", { options: ["组织", "技术", "制度"], answer: 2 }),
+      q("a3-c20", 7, "choice", "作业现场的生产条件、安全设施、作业机具和安全工器具等应符合国家或行业标准规定的要求，安全工器具和劳动防护用品在使用前应___合格、齐备。", "B. 确认", "", { options: ["检查", "确认", "演示"], answer: 1 }),
+    ],
+    judge: [
+      q("a3-j1", 7, "judge", "各级领导人员不应发出违反安全规定的命令。工作人员接到违反安全规定的命令，应拒绝执行。", "对", "", { answer: 0 }),
+      q("a3-j2", 7, "judge", "任何如发现有违反安全工作规程，并足以危及人身和设备安全者，应立即制止。", "对", "", { answer: 0 }),
+      q("a3-j3", 7, "judge", "调整岗位人员，在上岗前必须学习《电业安全工作规程》的有关部分，并经考试合格后方可上岗。", "对", "", { answer: 0 }),
+      q("a3-j4", 7, "judge", "清拭运转中机器的固定部分时，严禁戴手套或将抹布缠在手上使用，只有在转动部分对工作人员没有危险时，方可允许用长嘴油壶或油枪往油盅和轴承里加油。", "对", "", { answer: 0 }),
+      q("a3-j5", 7, "judge", "禁止在栏杆上、管道上、靠背轮上、安全罩上或运行中设备的轴承上行走和坐、立，如必需在管道上坐、立才能工作时，必须做好安全措施。", "对", "", { answer: 0 }),
+      q("a3-j6", 7, "judge", "设备异常运行可能危及人身安全时，应停止设备运行。在停止运行前除必要的运行、维护人员外，其他人员不准接近该设备或在该设备附近逗留。", "对", "", { answer: 0 }),
+      q("a3-j7", 7, "judge", "所有电气设备的金属外壳应有良好的接地装置。使用中可以将接地装置拆除或对其进行任何工作。", "错", "", { answer: 1 }),
+      q("a3-j8", 7, "judge", "任何电气设备上的标示牌，除原来放置人员或负责的运行值班人员外，其他任何人员不准移动。", "对", "", { answer: 0 }),
+      q("a3-j9", 7, "judge", "发现有人触电，应立即切断电源，使触电人脱离电源，并进行急救。如在高空工作，抢救时必须采取防止高处坠落的措施。", "对", "", { answer: 0 }),
+      q("a3-j10", 7, "judge", "进入容器、槽箱内部进行检查、清洗和检修工作，应加强通风。必要时可以向内部输送氧气。", "错", "", { answer: 1 }),
+      q("a3-j11", 7, "judge", "电气操作分为以下四类：监护操作、单人操作、程序操作、检修人员操作。", "错", "", { answer: 1 }),
+      q("a3-j12", 7, "judge", "一份工作票中，工作票签发人、工作负责人和工作许可人三者不得相互兼任。一个工作负责人不得在同一现场作业期间内担任两个及以上工作任务的工作负责人或工作组成员。", "对", "", { answer: 0 }),
+      q("a3-j13", 7, "judge", "工作许可人和工作负责人在检查核对安全措施执行无误后，由许可人填写“许可工作开始时间”并签名，然后，工作负责人确认签名。", "对", "", { answer: 0 }),
+      q("a3-j14", 7, "judge", "工作班成员变更，新加入人员必须进行工作地点和工作任务、安全措施学习，由工作负责人在两张工作票的“备注”栏分别注明变更原因、变更人员姓名、时间并签名。", "对", "", { answer: 0 }),
+      q("a3-j15", 7, "judge", "严禁在运煤设备运行中进行任何检修或清理工作。", "对", "", { answer: 0 }),
+    ],
+    essay: [
+      {
+        id: "a3-a1",
+        day: 7,
+        text: "三违分别是什么？",
+        answer: "违章指挥、违章作业、违反劳动纪律。",
+      },
+      {
+        id: "a3-a2",
+        day: 7,
+        text: "四不伤害分别是什么？",
+        answer: "不伤害自己、不伤害他人、不被他人伤害、保护他人不受伤害。",
+      },
+    ],
+  },
+];
+
+const ANQUAN_OBJECTIVE = ANQUAN_GROUPS.flatMap((g) => [
+  ...(g.choice ?? []),
+  ...(g.judge ?? []),
+  ...(g.fill ?? []),
+]);
+
 const ALL_QUESTIONS = [
   ...DAYS.flatMap((d) => d.quiz),
   ...EXAM_FILL,
   ...EXAM_CHOICE,
   ...EXAM_JUDGE,
+  ...ANQUAN_OBJECTIVE,
 ];
 
 function gradeQuestion(question, value) {
@@ -870,7 +1164,8 @@ var storageOK = true;
 
 function blankState(){
   return { days:{}, wrong:{}, exams:[], lastDay:1, lastTab:"course",
-           quizDrafts:{}, examDraft:null };
+           quizDrafts:{}, examDraft:null,
+           anquanDrafts:{}, anquanBest:{}, lastAnquanLevel:"a1" };
 }
 function loadState(){
   try{
@@ -887,8 +1182,10 @@ function save(){
   try{ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }
   catch(e){ storageOK = false; }
 }
-var ui = { tab: state.lastTab || "course", day: state.lastDay || 1, confirmReset:false };
-if(["course","exam","wrong"].indexOf(ui.tab) < 0) ui.tab = "course";
+var ui = { tab: state.lastTab || "course", day: state.lastDay || 1, confirmReset:false,
+           level: state.lastAnquanLevel || "a1" };
+if(["course","exam","anquan","wrong"].indexOf(ui.tab) < 0) ui.tab = "course";
+if(["a1","a2","a3"].indexOf(ui.level) < 0) ui.level = "a1";
 if(!(ui.day >= 1 && ui.day <= 7)) ui.day = 1;
 
 function esc(s){
@@ -967,10 +1264,25 @@ function questionHTML(q, index, value, submitted, scope){
 }
 
 /* ---------- 课程页 ---------- */
+function tableHTML(table){
+  var html = '<div class="table-wrap"><table class="risk-table"><thead><tr>';
+  table.head.forEach(function(cell){ html += "<th>" + esc(cell) + "</th>"; });
+  html += "</tr></thead><tbody>";
+  table.rows.forEach(function(row){
+    html += "<tr>";
+    row.forEach(function(cell){ html += "<td>" + esc(cell) + "</td>"; });
+    html += "</tr>";
+  });
+  return html + "</tbody></table></div>";
+}
 function sectionsHTML(sections, extra){
   return sections.map(function(section){
     var html = '<h2 class="sec' + (extra ? " extra" : "") + '">' + esc(section.h) + "</h2>";
-    section.body.forEach(function(para){ html += '<p class="body-p">' + esc(para) + "</p>"; });
+    section.body.forEach(function(para){
+      if(typeof para === "string") html += '<p class="body-p">' + esc(para) + "</p>";
+      else if(para && para.sub) html += '<h3 class="sub-h">' + esc(para.sub) + "</h3>";
+      else if(para && para.table) html += tableHTML(para.table);
+    });
     if(section.flow){
       html += '<div class="flow">';
       section.flow.forEach(function(step, i){
@@ -1161,11 +1473,133 @@ function examHTML(){
   return html;
 }
 
+/* ---------- 安规考试 ---------- */
+function anquanDraft(level){
+  if(!state.anquanDrafts[level])
+    state.anquanDrafts[level] = {answers:{}, essayKnown:{}, essayRevealed:{}, submitted:false};
+  return state.anquanDrafts[level];
+}
+function anquanGroup(level){
+  return ANQUAN_GROUPS.filter(function(g){ return g.key === level; })[0] || ANQUAN_GROUPS[0];
+}
+function anquanObjective(g){
+  return (g.choice || []).concat(g.judge || [], g.fill || []);
+}
+function anquanHTML(){
+  var g = anquanGroup(ui.level);
+  var draft = anquanDraft(g.key);
+  var objective = anquanObjective(g);
+  var essay = g.essay || [];
+  var totalQ = objective.length + essay.length;
+  var allTotal = ANQUAN_GROUPS.reduce(function(s, x){
+    return s + anquanObjective(x).length + (x.essay || []).length;
+  }, 0);
+  var answered = objective.filter(function(q){
+      return (draft.answers[q.id] || "").trim() !== "";
+    }).length +
+    essay.filter(function(e){ return e.id in draft.essayKnown; }).length;
+  var objRight = objective.filter(function(q){
+    return gradeQuestion(q, draft.answers[q.id] || "");
+  }).length;
+  var essayKnownCount = essay.filter(function(e){
+    return draft.essayKnown[e.id] === true;
+  }).length;
+  var best = state.anquanBest[g.key];
+
+  var html = "<h1 style=\"margin-top:26px\">安规考试</h1>" +
+    '<p class="goal">三级安规考试题库共 ' + allTotal + " 题，按一级、二级、三级分开做，" +
+    "做完一档交一档。选择、判断、填空自动判分，简答和问答展开参考答案自评；" +
+    "答错的题进错题本。</p>";
+
+  html += '<div class="rail three" style="margin-top:16px">';
+  ANQUAN_GROUPS.forEach(function(x){
+    var n = anquanObjective(x).length + (x.essay || []).length;
+    var b = state.anquanBest[x.key];
+    var active = ui.level === x.key;
+    html += '<button type="button" class="' + (active ? "active" : b ? "done" : "") +
+      '" data-action="anquan-level" data-level="' + x.key + '" aria-pressed="' + active +
+      '" aria-label="' + esc(x.title) + "，共" + n + "题" +
+      (b ? "，客观题最佳" + b.bestObj + "/" + b.objTotal : "") + '">' +
+      '<span class="dnum">' + esc(x.title.slice(0, 2)) + "</span>" +
+      '<span class="dstat">' + (b
+        ? "客观最佳 " + b.bestObj + "/" + b.objTotal
+        : "共 " + n + " 题") + "</span></button>";
+  });
+  html += "</div>";
+
+  html += '<h2 class="sec">' + esc(g.title) + "</h2>" +
+    '<p class="goal" style="font-size:14px">' + esc(g.source) + " · 共 " + totalQ + " 题" +
+    (best ? " · 已做 " + best.attempts + " 次，客观题最佳 " + best.bestObj + "/" + best.objTotal : "") +
+    "</p>";
+
+  if(draft.submitted){
+    html += '<div class="exam-score"><p class="total">客观题答对 <b class="mono">' +
+      objRight + "</b> / " + objective.length + "</p>" +
+      '<p class="parts mono">' + esc(g.essayTitle) + "自评答得上 " + essayKnownCount +
+      "/" + essay.length + " · 错题已记进错题本</p></div>";
+  }
+
+  var offset = 0;
+  function panel(title, list){
+    if(!list || !list.length) return "";
+    var p = '<div class="panel"><h2>' + title +
+      '<span class="sub">' + list.length + " 题</span></h2>";
+    list.forEach(function(q, i){
+      p += questionHTML(q, offset + i, draft.answers[q.id] || "", draft.submitted, "anquan");
+    });
+    offset += list.length;
+    return p + "</div>";
+  }
+  html += panel("选择题", g.choice);
+  html += panel("判断题", g.judge);
+  html += panel("填空题", g.fill);
+
+  if(essay.length){
+    html += '<div class="panel"><h2>' + esc(g.essayTitle) +
+      '<span class="sub">' + essay.length + " 题，自评</span></h2>";
+    essay.forEach(function(e, i){
+      html += '<div class="q"><p class="q-text"><span class="q-tag mono">' +
+        (offset + i + 1) + ".</span>" + esc(e.text) + "</p>";
+      if(!draft.essayRevealed[e.id]){
+        html += '<button type="button" class="btn accent" style="margin-top:12px" ' +
+          'data-action="essay-reveal" data-scope="anquan" data-qid="' + esc(e.id) +
+          '">想好了，展开参考答案</button>';
+      }else{
+        html += '<p class="essay-answer">' + esc(e.answer) + "</p>" +
+          '<div class="essay-btns">' +
+          '<button type="button" class="btn teal' +
+          (draft.essayKnown[e.id] === true ? " sel-ok" : "") +
+          '" data-action="essay-known" data-scope="anquan" data-qid="' + esc(e.id) +
+          '" data-val="1" aria-pressed="' + (draft.essayKnown[e.id] === true) + '"' +
+          (draft.submitted ? " disabled" : "") + ">我答得上</button>" +
+          '<button type="button" class="btn' +
+          (draft.essayKnown[e.id] === false ? " sel-no" : "") +
+          '" style="border-color:var(--danger);color:var(--danger)" ' +
+          'data-action="essay-known" data-scope="anquan" data-qid="' + esc(e.id) +
+          '" data-val="0" aria-pressed="' + (draft.essayKnown[e.id] === false) + '"' +
+          (draft.submitted ? " disabled" : "") + ">还答不上</button></div>";
+      }
+      html += "</div>";
+    });
+    html += "</div>";
+  }
+
+  if(!draft.submitted){
+    html += '<button type="button" class="big-btn accent" data-action="anquan-submit">' +
+      '交卷判分（已答 <span data-answered="anquan">' + answered + "</span>/" +
+      totalQ + "）</button>";
+  }else{
+    html += '<button type="button" class="big-btn outline" data-action="anquan-retry">' +
+      "再做一遍</button>";
+  }
+  return html;
+}
+
 /* ---------- 错题本 ---------- */
 function wrongHTML(){
   var list = wrongEntries();
   var html = "<h1 style=\"margin-top:26px\">错题本</h1>" +
-    '<p class="goal">小测和结业考答错的题自动记在这里；之后答对同一题会自动移出，也可以手动标记已掌握。</p>';
+    '<p class="goal">小测、结业考和安规考试答错的题自动记在这里；之后答对同一题会自动移出，也可以手动标记已掌握。</p>';
   if(!list.length){
     html += '<div class="empty"><p>错题本是空的。</p>' +
       '<p class="dim">做完每天的小测，错题会收进这里集中复习。</p>' +
@@ -1194,7 +1628,7 @@ function wrongHTML(){
   if(!ui.confirmReset){
     html += '<button type="button" class="reset-link" data-action="reset">清空全部进度重新学</button>';
   }else{
-    html += '<div class="reset-confirm"><p>课程进度、错题本、结业考记录都会清掉，确定？</p>' +
+    html += '<div class="reset-confirm"><p>课程进度、错题本、结业考和安规考试记录都会清掉，确定？</p>' +
       '<button type="button" class="btn danger-fill" data-action="reset-confirm">确定清空</button>' +
       '<button type="button" class="btn" data-action="reset-cancel">取消</button></div>';
   }
@@ -1250,10 +1684,11 @@ function headerHTML(){
 function render(scrollTop){
   var app = document.getElementById("app");
   var body = ui.tab === "course" ? courseHTML()
-           : ui.tab === "exam" ? examHTML() : wrongHTML();
+           : ui.tab === "exam" ? examHTML()
+           : ui.tab === "anquan" ? anquanHTML() : wrongHTML();
   app.innerHTML = headerHTML() + body;
   var wrongCount = Object.keys(state.wrong).length;
-  var tabs = [["course","七天课程"],["exam","结业模拟考"],
+  var tabs = [["course","七天课程"],["exam","结业模拟考"],["anquan","安规考试"],
               ["wrong","错题本" + (wrongCount ? " (" + wrongCount + ")" : "")]];
   document.getElementById("tabbar").innerHTML = tabs.map(function(t){
     return '<button type="button" data-action="tab" data-tab="' + t[0] + '" aria-pressed="' +
@@ -1290,6 +1725,7 @@ document.addEventListener("click", function(ev){
     var scope = el.getAttribute("data-scope"), qid = el.getAttribute("data-qid"),
         val = el.getAttribute("data-val");
     if(scope === "quiz") quizDraft(ui.day).answers[qid] = val;
+    else if(scope === "anquan") anquanDraft(ui.level).answers[qid] = val;
     else examDraft().answers[qid] = val;
     save(); render(false);
   }
@@ -1315,11 +1751,15 @@ document.addEventListener("click", function(ev){
     save(); render(false);
   }
   else if(action === "essay-reveal"){
-    examDraft().essayRevealed[el.getAttribute("data-qid")] = true;
+    var rd = el.getAttribute("data-scope") === "anquan"
+      ? anquanDraft(ui.level) : examDraft();
+    rd.essayRevealed[el.getAttribute("data-qid")] = true;
     save(); render(false);
   }
   else if(action === "essay-known"){
-    examDraft().essayKnown[el.getAttribute("data-qid")] =
+    var kd = el.getAttribute("data-scope") === "anquan"
+      ? anquanDraft(ui.level) : examDraft();
+    kd.essayKnown[el.getAttribute("data-qid")] =
       el.getAttribute("data-val") === "1";
     save(); render(false);
   }
@@ -1342,6 +1782,36 @@ document.addEventListener("click", function(ev){
   }
   else if(action === "exam-retry"){
     state.examDraft = {answers:{}, essayKnown:{}, essayRevealed:{}, submitted:false};
+    save(); render(true);
+  }
+  else if(action === "anquan-level"){
+    ui.level = el.getAttribute("data-level");
+    state.lastAnquanLevel = ui.level;
+    save(); render(true);
+  }
+  else if(action === "anquan-submit"){
+    var ag = anquanGroup(ui.level);
+    var ad = anquanDraft(ag.key);
+    if(ad.submitted) return;
+    var aWrong = [], aRight = [];
+    anquanObjective(ag).forEach(function(q){
+      if(gradeQuestion(q, ad.answers[q.id] || "")) aRight.push(q.id);
+      else aWrong.push({questionId:q.id, day:q.day});
+    });
+    var prevBest = state.anquanBest[ag.key];
+    state.anquanBest[ag.key] = {
+      bestObj: Math.max(prevBest ? prevBest.bestObj : 0, aRight.length),
+      objTotal: anquanObjective(ag).length,
+      attempts: (prevBest ? prevBest.attempts : 0) + 1
+    };
+    applyWrong(aWrong, aRight);
+    ad.submitted = true;
+    save(); render(false);
+    window.scrollTo(0, 0);
+  }
+  else if(action === "anquan-retry"){
+    state.anquanDrafts[ui.level] =
+      {answers:{}, essayKnown:{}, essayRevealed:{}, submitted:false};
     save(); render(true);
   }
   else if(action === "wrong-review"){
@@ -1378,17 +1848,24 @@ document.addEventListener("input", function(ev){
   if(!el.getAttribute || !el.getAttribute("data-fill")) return;
   var scope = el.getAttribute("data-fill"), qid = el.getAttribute("data-qid");
   if(scope === "quiz") quizDraft(ui.day).answers[qid] = el.value;
+  else if(scope === "anquan") anquanDraft(ui.level).answers[qid] = el.value;
   else examDraft().answers[qid] = el.value;
   save();
   var counter = document.querySelector('[data-answered="' + scope + '"]');
   if(counter){
-    var draft = scope === "quiz" ? quizDraft(ui.day) : examDraft();
+    var draft = scope === "quiz" ? quizDraft(ui.day)
+              : scope === "anquan" ? anquanDraft(ui.level) : examDraft();
     var list = scope === "quiz"
       ? (DAYS.filter(function(d){ return d.day === ui.day; })[0] || DAYS[0]).quiz
+      : scope === "anquan" ? anquanObjective(anquanGroup(ui.level))
       : EXAM_FILL.concat(EXAM_CHOICE, EXAM_JUDGE);
     var n = list.filter(function(q){ return (draft.answers[q.id] || "").trim() !== ""; }).length;
     if(scope === "exam"){
       n += EXAM_ESSAY.filter(function(e){ return e.id in draft.essayKnown; }).length;
+    }
+    if(scope === "anquan"){
+      n += (anquanGroup(ui.level).essay || [])
+        .filter(function(e){ return e.id in draft.essayKnown; }).length;
     }
     counter.textContent = n;
   }
